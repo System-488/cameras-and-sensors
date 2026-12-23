@@ -1,0 +1,22 @@
+system488: 1
+kind: part
+title: Camera tilt table
+summary: A small hinged stand that clicks to the angle you set by hand. One shape, printed twice and snapped together.
+status: proven
+kits: []
+group: cameras
+facts:
+- {label: Tilts, value: '63° either way, clicking every 15°'}
+- {label: Prints, value: 2 of the same plate}
+- {label: Mounts with, value: Friction pins}
+hardware:
+- {item: Friction pins to attach it}
+source: src/tilt_table.scad
+view: [-1.0, -1.55, 0.8]
+pieces:
+- {id: bottom, label: Bottom plate, note: Pins to the robot, stl: assembly/bottom.stl, colour: '#e8c547', model: {scad: src/tilt_table.scad, set: {part: bottom}}}
+- {id: top, label: Top plate, note: 'The same print, turned over; carries the camera', stl: assembly/top.stl, colour: '#f29a00', model: {scad: src/tilt_table.scad, set: {part: top, theta: 30}}}
+prints:
+- {title: Plate, set: Clicks every 15°, stl: [stl/tilt_table_plate.stl], note: Print 2, model: {scad: src/tilt_table.scad, set: {part: plate}}}
+- {title: Both plates together, set: Clicks every 15°, stl: [stl/tilt_table_plate_x2.stl], note: Print 1 instead of the single plate, model: {scad: src/tilt_table.scad, set: {part: print}}}
+- {title: Smooth plate, set: No clicks, stl: [stl/tilt_table_plate_smooth.stl], note: Print 2; held by friction at any angle, model: {scad: src/tilt_table.scad, set: {part: plate, clicks: 0}}}

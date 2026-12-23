@@ -1,0 +1,26 @@
+system488: 1
+kind: part
+title: Line follower tray
+summary: A one-unit-high tray that the HiWonder 8-channel line follower snaps into.
+status: draft
+kits: []
+group: cameras
+facts:
+- {label: Holds, value: HiWonder 8-channel line follower}
+- {label: Prints, value: '1, underside down, no supports'}
+- {label: Height, value: One unit}
+- {label: Mounts with, value: 7 pin holes}
+hardware:
+- {item: Friction pins to attach it}
+source: src/hwline_case.scad
+view: [-1.0, -1.4, 1.1]
+pieces:
+- {id: tray, label: Tray, note: '7-hole bar, two fixed lips, two clips between the LEDs, a window for each sensor', stl: assembly/tray.stl, colour: '#e8c547', model: {scad: src/hwline_case.scad, set: {part: assembly, show: case}}}
+- {id: pcb, label: Line follower board, note: Our model of the board, hardware: true, stl: assembly/pcb.stl, colour: '#27456e', model: {scad: src/hwline_case.scad, set: {part: assembly, show: pcb}}}
+- {id: sensors, label: Sensors, note: 'Eight, looking down 1.7 mm below the tray', hardware: true, stl: assembly/sensors.stl, colour: '#3b3e41', model: {scad: src/hwline_case.scad, set: {part: assembly, show: sensors}}}
+- {id: sockets, label: Sockets, note: Open backward beside the tab, hardware: true, stl: assembly/sockets.stl, colour: '#f2f2ee', model: {scad: src/hwline_case.scad, set: {part: assembly, show: sockets}}}
+- {id: leds, label: LEDs, note: Along the front edge and by the button, hardware: true, stl: assembly/leds.stl, colour: '#e74c3c', model: {scad: src/hwline_case.scad, set: {part: assembly, show: leds}}}
+- {id: button, label: Button, hardware: true, stl: assembly/button.stl, colour: '#d8cfae', model: {scad: src/hwline_case.scad, set: {part: assembly, show: button}}}
+- {id: top, label: Socket pins and chips, hardware: true, stl: assembly/top.stl, colour: '#b9bec4', model: {scad: src/hwline_case.scad, set: {part: assembly, show: top}}}
+prints:
+- {title: Tray, stl: [stl/line_follower_tray.stl], note: Print 1, model: {scad: src/hwline_case.scad, set: {part: print, $fn: 64}}}

@@ -1,0 +1,8 @@
+system488: 1
+package:
+  title: Cameras and sensors
+  summary: Mounts and trays that pin a camera or a sensor to a robot.
+  licence: CC0-1.0
+  authors:
+    - name: The LEAGUE of Amazing Programmers
+      url: https://jointheleague.org

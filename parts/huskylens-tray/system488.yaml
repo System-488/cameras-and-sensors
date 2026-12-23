@@ -1,0 +1,19 @@
+system488: 1
+kind: part
+title: HuskyLens tray
+summary: A tray for the DFRobot HuskyLens AI camera. The board drops in and two M3 screws hold it.
+status: draft
+kits: []
+group: cameras
+facts:
+- {label: Holds, value: DFRobot HuskyLens (SEN0305)}
+- {label: Prints, value: '1, back face down, no supports'}
+- {label: Mounts with, value: Friction pins}
+hardware:
+- {item: '2 M3 × 8 screws, with M3 heat-set inserts or nuts'}
+- {item: Friction pins to attach it}
+source: src/huskylens_case.scad
+pieces:
+- {id: tray, label: Tray, note: 'Two columns of pin holes, a foot under the tab with six holes from underneath, a notch for the camera', stl: assembly/tray.stl, colour: '#e8c547', model: {scad: src/huskylens_case.scad, set: {part: case}}}
+prints:
+- {title: Tray, stl: [stl/huskylens_tray.stl], note: Print 1, model: {scad: src/huskylens_case.scad, set: {part: print, $fn: 64}}}
